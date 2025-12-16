@@ -1,0 +1,228 @@
+{
+  "timestamp": "2025-12-16T12:37:12.612312",
+  "models_compared": [
+    "Qwen/Qwen2.5-1.5B-Instruct",
+    "google/gemma-2-2b-it",
+    "Qwen/Qwen2.5-7B-Instruct"
+  ],
+  "total_questions": 5,
+  "quantitative_analysis": {
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+      "avg_generation_time": 6.068329191207885,
+      "min_generation_time": 1.6903929710388184,
+      "max_generation_time": 10.3314847946167,
+      "avg_answer_length": 89.6,
+      "total_questions": 5,
+      "successful_responses": 5,
+      "errors": 0,
+      "success_rate": 1.0
+    },
+    "google/gemma-2-2b-it": {
+      "avg_generation_time": 1.217113447189331,
+      "min_generation_time": 0.6427650451660156,
+      "max_generation_time": 3.2656538486480713,
+      "avg_answer_length": 63.6,
+      "total_questions": 5,
+      "successful_responses": 5,
+      "errors": 0,
+      "success_rate": 1.0
+    },
+    "Qwen/Qwen2.5-7B-Instruct": {
+      "avg_generation_time": 1.7681077003479004,
+      "min_generation_time": 0.6873197555541992,
+      "max_generation_time": 3.640516519546509,
+      "avg_answer_length": 110.0,
+      "total_questions": 5,
+      "successful_responses": 5,
+      "errors": 0,
+      "success_rate": 1.0
+    }
+  },
+  "qualitative_analysis": {
+    "criteria": {
+      "answer_quality": "Relevance, accuracy, and completeness of answers",
+      "data_utilization": "How well the model uses KG data in responses",
+      "clarity": "Clear and understandable language",
+      "specificity": "Uses specific numbers and facts from data",
+      "coherence": "Logical flow and structure of answers"
+    },
+    "observations": {
+      "Qwen/Qwen2.5-1.5B-Instruct": [
+        "Average answer length: 844 characters",
+        "Utilizes numerical data in 3/3 answers",
+        "Shows clear data attribution in 1/3 answers"
+      ],
+      "google/gemma-2-2b-it": [
+        "Average answer length: 555 characters",
+        "Utilizes numerical data in 3/3 answers",
+        "Shows clear data attribution in 3/3 answers"
+      ],
+      "Qwen/Qwen2.5-7B-Instruct": [
+        "Average answer length: 846 characters",
+        "Utilizes numerical data in 3/3 answers",
+        "Shows clear data attribution in 3/3 answers"
+      ]
+    }
+  },
+  "per_question_results": [
+    {
+      "question": "Which flights have the longest arrival delays?",
+      "intent": "flight_delay",
+      "entities": {
+        "metric": "arrival_delay_minutes",
+        "order": "DESC"
+      },
+      "kg_result_count": 10,
+      "model_results": {
+        "Qwen/Qwen2.5-1.5B-Instruct": {
+          "answer": "The flights with the longest arrival delays are those with an average delay of approximately **430.5 minutes**. This occurs for Flight 757 operated by Airline X using the A320-200 aircraft, which has completed two journeys in total (with one being canceled). The next closest flights with significant delays are:\n\n- Flight 2673 operated by Airline Y using the A319-100 aircraft, with an average delay of 321.0 minutes.\n- Flight 2384 operated by Airline Z using the B737-800 aircraft, also with an average delay of 181.0 minutes.\n\nThese long delays indicate that these particular aircraft models may be experiencing issues or operating more frequently than others, potentially affecting their efficiency and punctuality.",
+          "generation_time": 7.042151689529419,
+          "prompt_length": 203,
+          "answer_length": 111,
+          "model": "Qwen/Qwen2.5-1.5B-Instruct"
+        },
+        "google/gemma-2-2b-it": {
+          "answer": "Based on the provided data, the flight with the longest average arrival delay is flight **757** with an average delay of **430.5 minutes**.",
+          "generation_time": 0.6497135162353516,
+          "prompt_length": 203,
+          "answer_length": 23,
+          "model": "google/gemma-2-2b-it"
+        },
+        "Qwen/Qwen2.5-7B-Instruct": {
+          "answer": "Based on the data provided, the flight with the longest average delay is Flight 757, which has an average delay of 430.5 minutes. This flight originates from DEX and is destined for JAX, using an A320-200 aircraft.\n\nThe second-longest average delay is for Flight 2673, with an average delay of 321.0 minutes. This flight originates from TPX and is destined for IAX, using an A319-100 aircraft.\n\nThe third-longest average delay is for Flight 2, with an average delay of 220.33 minutes. This flight originates from SFX and is destined for SIX, using a B787-9 aircraft.\n\nThe remaining flights have shorter average delays, with Flight 302 having the next longest at 205.0 minutes, followed by Flight 532 at 196.0 minutes, and so on.\n\nIn summary, the flights with the longest arrival delays are:\n1. Flight 757 with an average delay of 430.5 minutes.\n2. Flight 2673 with an average delay of 321.0 minutes.\n3. Flight 2 with an average delay of 220.33 minutes.",
+          "generation_time": 2.1598188877105713,
+          "prompt_length": 203,
+          "answer_length": 162,
+          "model": "Qwen/Qwen2.5-7B-Instruct"
+        }
+      }
+    },
+    {
+      "question": "Show me all flights from LAX to IAX",
+      "intent": "flight_route",
+      "entities": {
+        "origin": "LAX",
+        "destination": "IAX"
+      },
+      "kg_result_count": 21,
+      "model_results": {
+        "Qwen/Qwen2.5-1.5B-Instruct": {
+          "answer": "Based on the provided data, there are several flights from LAX (Los Angeles International Airport) to IAX (Inn Anx International Airport). Here are some examples:\n\n1. Flight 2411 (B777-200)\n   - Origin: LAX\n   - Destination: IAX\n   - Number of journeys: 2\n   - Average delay: -5.5 hours\n\n2. Flight 1715 (B737-MAX9)\n   - Origin: LAX\n   - Destination: IAX\n   - Number of journeys: 1\n   - Average delay: -4.0 hours\n\n3. Flight 2385 (B737-900)\n   - Origin: LAX\n   - Destination: IAX\n   - Number of journeys: 2\n   - Average delay: 2.0 hours\n\n4. Flight 1182 (B737-900)\n   - Origin: LAX\n   - Destination: IAX\n   - Number of journeys: 1\n   - Average delay: -10.0 hours\n\nPlease note that this list includes multiple instances of flights departing from LAX to IAX, each with different characteristics such as aircraft type, number of journeys, and average delays. The total number of flights cannot be definitively stated due to the variability in the dataset, but it's evident that at least these four flights exist according to the given results.",
+          "generation_time": 10.3314847946167,
+          "prompt_length": 358,
+          "answer_length": 165,
+          "model": "Qwen/Qwen2.5-1.5B-Instruct"
+        },
+        "google/gemma-2-2b-it": {
+          "answer": "Here are flights from LAX to IAX based on the provided data:\n\n* **Flight 2411:** B777-200, origin LAX, destination IAX, number of journeys: 2, avg delay: -5.5\n* **Flight 2608:** B737-800, origin LAX, destination IAX, number of journeys: 3, avg delay: -7.666666666666667\n* **Flight 500:** B737-900, origin LAX, destination IAX, number of journeys: 2, avg delay: -25.0\n* **Flight 1414:** B737-800, origin LAX, destination IAX, number of journeys: 1, avg delay: -11.0\n* **Flight 1653:** B737-900, origin LAX, destination IAX, number of journeys: 2, avg delay: -7.0\n* **Flight 2385:** B737-900, origin LAX, destination IAX, number of journeys: 2, avg delay: 2.0\n* **Flight 2607:** B737-800, origin LAX, destination IAX, number of journeys: 1, avg delay: -2.0\n* **Flight 1715:** B737-MAX9, origin LAX, destination IAX, number of journeys: 1, avg delay: -4.0\n* **Flight 388:** B737-900, origin LAX, destination IAX, number of journeys: 3, avg delay: 6.333333333333332\n* **Flight 1735:** B757-300, origin LAX, destination IAX, number of journeys: 1, avg delay: -1.0\n* **Flight 2300:** B737-700, origin LAX, destination IAX, number of journeys: 1, avg delay: 2.0\n* **Flight 2391:** B737-900, origin LAX, destination IAX, number of journeys:",
+          "generation_time": 3.2656538486480713,
+          "prompt_length": 358,
+          "answer_length": 188,
+          "model": "google/gemma-2-2b-it"
+        },
+        "Qwen/Qwen2.5-7B-Instruct": {
+          "answer": "Based on the provided data, here are all the flights from LAX to IAX:\n\n1. **Flight Number: 2411**\n   - Aircraft: B777-200\n   - Number of Journeys: 2\n   - Average Delay: -5.5 minutes\n\n2. **Flight Number: 2608**\n   - Aircraft: B737-800\n   - Number of Journeys: 3\n   - Average Delay: -7.67 minutes\n\n3. **Flight Number: 500**\n   - Aircraft: B737-900\n   - Number of Journeys: 2\n   - Average Delay: -25.0 minutes\n\n4. **Flight Number: 1414**\n   - Aircraft: B737-800\n   - Number of Journeys: 1\n   - Average Delay: -11.0 minutes\n\n5. **Flight Number: 1653**\n   - Aircraft: B737-900\n   - Number of Journeys: 2\n   - Average Delay: -7.0 minutes\n\n6. **Flight Number: 2385**\n   - Aircraft: B737-900\n   - Number of Journeys: 2\n   - Average Delay: 2.0 minutes\n\n7. **Flight Number: 2607**\n   - Aircraft: B737-800\n   - Number of Journeys: 1\n   - Average Delay: -2.0 minutes\n\n8. **Flight Number: 1715**\n   - Aircraft: B737-MAX9\n   - Number of Journeys: 1\n   - Average Delay: -4.0 minutes\n\n9. **Flight Number: 388**\n   - Aircraft: B737-900\n   - Number of Journeys: 3\n   - Average Delay: 6.33 minutes\n\n10. **Flight Number: 1735**\n    - Aircraft: B757-300\n    - Number of Journeys: 1\n    - Average Delay: -1.0 minutes\n\n11. **Flight Number: 2300**\n    - Aircraft: B737-",
+          "generation_time": 3.640516519546509,
+          "prompt_length": 358,
+          "answer_length": 191,
+          "model": "Qwen/Qwen2.5-7B-Instruct"
+        }
+      }
+    },
+    {
+      "question": "What are the most common aircraft types used?",
+      "intent": "aircraft_info",
+      "entities": {
+        "order": "DESC"
+      },
+      "kg_result_count": 10,
+      "model_results": {
+        "Qwen/Qwen2.5-1.5B-Instruct": {
+          "answer": "The most common aircraft type used in the dataset is **B737-800**, with **300 flights** counted against it.\n\nTo break this down further:\n\n- **B737-800**: This is the most frequent aircraft model, accounting for **300 flights** (which represents approximately 99% of all flights).\n  \n- **B737-900**: While there are more than 300 flights associated with this model, its count is slightly less at **305 flights** compared to the B737-800.\n\n- The remaining models have significantly fewer flights under them. For instance, the **ERJ-175** has only **184 flights**, while the **A320-200** has **181 flights**, and so forth.\n\nIn summary, **B737-800** stands out as the primary choice among the listed aircraft types, being utilized in almost half of all flights across the dataset.",
+          "generation_time": 7.645854473114014,
+          "prompt_length": 124,
+          "answer_length": 119,
+          "model": "Qwen/Qwen2.5-1.5B-Instruct"
+        },
+        "google/gemma-2-2b-it": {
+          "answer": "Based on the provided data, the most common aircraft types used are:\n\n1. **B737-800:** With a flight count of 300.\n2. **B737-900:** With a flight count of 305. \n\nThese two aircraft types account for over 50% of the total flight count, suggesting they are essential to the airline's operations.",
+          "generation_time": 0.8021197319030762,
+          "prompt_length": 124,
+          "answer_length": 49,
+          "model": "google/gemma-2-2b-it"
+        },
+        "Qwen/Qwen2.5-7B-Instruct": {
+          "answer": "Based on the provided data, the most common aircraft types used are the Boeing 737-900 and the Boeing 737-800. Specifically, the Boeing 737-900 has the highest flight count with 305 flights, followed closely by the Boeing 737-800 with 300 flights. These two aircraft types together account for 59.5% of the total flights listed in the data.",
+          "generation_time": 0.8768432140350342,
+          "prompt_length": 124,
+          "answer_length": 56,
+          "model": "Qwen/Qwen2.5-7B-Instruct"
+        }
+      }
+    },
+    {
+      "question": "What is the average food satisfaction score for Economy class?",
+      "intent": "satisfaction",
+      "entities": {
+        "passenger_class": "Economy",
+        "metric": "food_satisfaction_score"
+      },
+      "kg_result_count": 1,
+      "model_results": {
+        "Qwen/Qwen2.5-1.5B-Instruct": {
+          "answer": "The average food satisfaction score for Economy class is 2.823 out of 5.",
+          "generation_time": 1.6903929710388184,
+          "prompt_length": 78,
+          "answer_length": 13,
+          "model": "Qwen/Qwen2.5-1.5B-Instruct"
+        },
+        "google/gemma-2-2b-it": {
+          "answer": "The average food satisfaction score for Economy class is **2.823**.",
+          "generation_time": 0.6427650451660156,
+          "prompt_length": 78,
+          "answer_length": 10,
+          "model": "google/gemma-2-2b-it"
+        },
+        "Qwen/Qwen2.5-7B-Instruct": {
+          "answer": "The average food satisfaction score for Economy class is 2.823. This score is derived from the data provided in the context, where it is stated that the `avg_food_satisfaction` for passengers traveling in Economy class is 2.823.",
+          "generation_time": 0.6873197555541992,
+          "prompt_length": 78,
+          "answer_length": 36,
+          "model": "Qwen/Qwen2.5-7B-Instruct"
+        }
+      }
+    },
+    {
+      "question": "Which generation of passengers gives the highest food satisfaction ratings?",
+      "intent": "satisfaction_by_demographic",
+      "entities": {
+        "metric": "food_satisfaction_score",
+        "order": "DESC"
+      },
+      "kg_result_count": 6,
+      "model_results": {
+        "Qwen/Qwen2.5-1.5B-Instruct": {
+          "answer": "Based on the given results, the generation that provides the highest average food satisfaction rating (as measured by the \"avg_satisfaction\" metric) is:\n\n**Millennial**\n\nWith an **avg_satisfaction** score of **2.7990762124711326**, which is higher than any other generation listed in the dataset.",
+          "generation_time": 3.6317620277404785,
+          "prompt_length": 116,
+          "answer_length": 40,
+          "model": "Qwen/Qwen2.5-1.5B-Instruct"
+        },
+        "google/gemma-2-2b-it": {
+          "answer": "The data provided does not contain information about food satisfaction ratings. \n\nThe dataset includes:\n\n* **Generation:** (Gen Z, Silent, Boomer, Gen X, Millennial, NBK)\n* **Average Satisfaction:**  \n* **Journey Count:** \n\nIt only provides information on the average satisfaction score and the number of journeys taken by each generation.",
+          "generation_time": 0.7253150939941406,
+          "prompt_length": 116,
+          "answer_length": 48,
+          "model": "google/gemma-2-2b-it"
+        },
+        "Qwen/Qwen2.5-7B-Instruct": {
+          "answer": "Based on the provided data, the information given does not include specific food satisfaction ratings for each generation. The data only provides average satisfaction ratings without specifying the different aspects of the journey, such as food service. \n\nThe average satisfaction ratings provided are as follows:\n- Gen Z: 3.03\n- Silent: 2.92\n- Boomer: 2.83\n- Gen X: 2.80\n- Millennial: 2.80\n- NBK: 2.50\n\nWithout specific food satisfaction ratings, we cannot determine which generation gives the highest food satisfaction ratings. The highest average satisfaction rating provided is for Gen Z at 3.03, but this is an overall satisfaction rating and not specifically for food.",
+          "generation_time": 1.4760401248931885,
+          "prompt_length": 116,
+          "answer_length": 105,
+          "model": "Qwen/Qwen2.5-7B-Instruct"
+        }
+      }
+    }
+  ]
+}
